@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>운동 기록장</title>
+<title>오운완</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#070b18">
+<meta name="theme-color" content="#0a0b0a">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="lime-192.png">
+<link rel="apple-touch-icon" href="lime-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#edf2ff,#070b18);--card:light-dark(#fff,#141c36);--ink:light-dark(#18213f,#eef1ff);--mute:light-dark(#5d6788,#a5b0d4);--line:light-dark(#e3e9f7,#28335a);--soft:light-dark(#f0f4fd,#202a4d);--blue:light-dark(#2856e6,#5b82ff);--on:light-dark(#fff,#0b1024);--sky:light-dark(#c5d7ff,#1c2f6e);--yel:#ffcb2e;--red:#f0483e;--err:light-dark(#b81d19,#ff9c98);--body:light-dark(#a9b5d6,#7584b8);--far:light-dark(#cdd6ec,#4a5785);--arm:light-dark(#8593bd,#9dabdc);--gear:light-dark(#4b5675,#c3cbe6)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0b0a);--card:light-dark(#f3f5fa,#191b18);--ink:light-dark(#111c3d,#f4f6ef);--mute:light-dark(#5a6480,#a9ada2);--line:light-dark(#e0e5f0,#31352d);--soft:light-dark(#e6eaf4,#282b25);--blue:light-dark(#1b2f6b,#c6f432);--on:light-dark(#fff,#11140a);--sky:light-dark(#cfd9f2,#3a4a12);--yel:light-dark(#4f8df7,#c6f432);--red:light-dark(#f0483e,#ff6b4a);--err:light-dark(#b81d19,#ff9c98);--body:light-dark(#a7b1cb,#7f857a);--far:light-dark(#cbd3e6,#4b5145);--arm:light-dark(#8490b3,#a5ab9e);--gear:light-dark(#46516f,#c6cbbf)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-mode=light][data-mode]{color-scheme:light}:root[data-mode=dark][data-mode]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -26,14 +26,14 @@ button:active:not(:disabled){filter:brightness(.82);transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-/* 배경: 원판 색에서 온 파랑, 노랑, 빨강 빛 */
-body::before{content:"";will-change:transform;position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(90% 46% at 88% 0%,light-dark(#9dbcff,#2450e0),transparent 72%),radial-gradient(80% 42% at 0% 30%,light-dark(#d5e6ff,#0f2f8f),transparent 72%),radial-gradient(85% 40% at 100% 78%,light-dark(#ffe2b0,#5a2340),transparent 72%),radial-gradient(80% 38% at 0% 100%,light-dark(#ffd0c6,#6b2418),transparent 70%)}
+/* 배경: 라이트는 흰 바탕에 옅은 네이비, 다크는 검정에 라임 빛 */
+body::before{content:"";will-change:transform;position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(90% 40% at 92% 0%,light-dark(#d9e2f8,#34430f),transparent 72%),radial-gradient(80% 34% at 0% 100%,light-dark(#e6ecfa,#1f280c),transparent 70%)}
 #home,#rec,#find,#log,#wt{width:100%}
 #week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:8px -4px 0}
 #week button{padding:4px 0;display:grid;justify-items:center;gap:6px;font-size:13px;color:var(--mute)}
 #week i{font-style:normal;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:600;color:var(--ink);border:4px solid transparent}
 #week .s{border-color:var(--yel)}#week .w{border-color:var(--red)}#week .b{border-color:var(--red) var(--yel) var(--yel) var(--red)}
-#week [aria-pressed=true] i{background:var(--blue);color:var(--on)}#week small{height:18px;font-size:13px;line-height:18px;white-space:nowrap}
+#week [aria-pressed=true] i{background:light-dark(#1b2f6b,#f4f6ef);color:light-dark(#fff,#11140a)}#week small{height:18px;font-size:13px;line-height:18px;white-space:nowrap}
 .ar{width:40px;font-size:24px;line-height:1;padding:0}
 #kinds{grid-template-columns:1fr 1fr}#kinds button{min-height:76px;font-size:20px}h1{white-space:nowrap}
 #hero{display:flex;align-items:center;justify-content:center;gap:16px;min-height:52px;padding:12px 0}#hero svg{width:84px;height:40px;flex:none}#hero h2{font-size:21px}
@@ -46,13 +46,13 @@ body::before{content:"";will-change:transform;position:fixed;inset:0;z-index:-1;
 .it b,.it span{display:block;overflow-wrap:anywhere}.it span{font-size:14px;color:var(--mute)}.it .e{color:var(--blue);font-weight:600;padding:8px}.it .d{color:var(--mute);padding:8px}
 </style>
 <style>
-#tick{display:block;width:calc(100% + 20px);margin:-12px -10px 6px;padding:0;min-height:40px;border-radius:0;overflow:hidden;background:light-dark(#18213f,#ffcb2e);color:light-dark(#fff,#18130a);font-weight:700;font-size:15px;white-space:nowrap;text-align:left}
+#tick{display:block;width:calc(100% + 20px);margin:-12px -10px 6px;padding:0;min-height:40px;border-radius:0;overflow:hidden;background:light-dark(#1b2f6b,#c6f432);color:light-dark(#fff,#11140a);font-weight:700;font-size:15px;white-space:nowrap;text-align:left}
 #tick div{display:inline-flex;animation:roll 18s linear infinite;will-change:transform}#tick span{padding-right:72px}#tick.stop div{animation-play-state:paused}
 @keyframes roll{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){#tick{white-space:normal;padding:8px 12px}#tick span+span{display:none}}
-#fin{position:fixed;inset:0;z-index:9;background:radial-gradient(90% 50% at 90% 0,#2856e6,transparent 70%),radial-gradient(90% 45% at 0 100%,#a32a1c,transparent 70%),#070b18;color:#fff;display:grid;grid-template-rows:auto 1fr auto;padding:36px 24px 28px;overflow-y:auto}
-#fin p{font-size:18px;color:#c9d3f5;font-weight:600}#fq{align-self:center;font-size:clamp(34px,10.5vw,60px);line-height:1.25;font-weight:900;letter-spacing:-.03em;margin:24px 0;text-wrap:balance;border:0;padding:0}
-#fin button{background:#ffcb2e;color:#18130a;min-height:62px;border-radius:16px;font-weight:800;font-size:18px}
+#fin{position:fixed;inset:0;z-index:9;background:radial-gradient(90% 50% at 90% 0,light-dark(#3d62c4,#4c6212),transparent 70%),light-dark(#14224f,#0a0b0a);color:#fff;display:grid;grid-template-rows:auto 1fr auto;padding:36px 24px 28px;overflow-y:auto}
+#fin p{font-size:18px;color:light-dark(#cdd8f7,#c3c8b8);font-weight:600}#fq{align-self:center;font-size:clamp(34px,10.5vw,60px);line-height:1.25;font-weight:900;letter-spacing:-.03em;margin:24px 0;text-wrap:balance;border:0;padding:0}
+#fin button{background:light-dark(#fff,#c6f432);color:light-dark(#1b2f6b,#11140a);min-height:62px;border-radius:16px;font-weight:800;font-size:18px}
 </style>
 <main id="home">
 <button type="button" id="tick" aria-label="어제의 한마디"><div><span></span><span aria-hidden="true"></span></div></button>
@@ -60,7 +60,7 @@ body::before{content:"";will-change:transform;position:fixed;inset:0;z-index:-1;
 <div class="top"><h1 id="dt">오늘</h1><div style="flex:none;white-space:nowrap"><button class="ar" id="th" aria-label="다크 모드로 바꾸기" style="vertical-align:top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path id="ti" d=""/></svg></button><button class="ar" id="pw" aria-label="지난주">‹</button><button class="ar" id="nw" aria-label="다음 주">›</button></div></div>
 <p class="mute" id="sum" role="status">기록을 불러오는 중이에요</p>
 <div id="week"></div>
-<div id="hero"><svg viewBox="0 0 132 62" aria-hidden="true"><rect x="4" y="27" width="124" height="8" rx="4" fill="#8f9cc0"/><rect x="14" y="14" width="11" height="34" rx="5" fill="#ffcb2e"/><rect x="28" y="4" width="15" height="54" rx="6" fill="#f0483e"/><rect x="89" y="4" width="15" height="54" rx="6" fill="#f0483e"/><rect x="107" y="14" width="11" height="34" rx="5" fill="#ffcb2e"/><path d="M32 10v42M93 10v42" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></svg><h2 id="ht">운동 시작해 볼까요?</h2></div>
+<div id="hero"><svg viewBox="0 0 132 62" aria-hidden="true"><rect x="4" y="27" width="124" height="8" rx="4" style="fill:var(--arm)"/><rect x="14" y="14" width="11" height="34" rx="5" style="fill:var(--yel)"/><rect x="28" y="4" width="15" height="54" rx="6" style="fill:light-dark(#1b2f6b,#f4f6ef)"/><rect x="89" y="4" width="15" height="54" rx="6" style="fill:light-dark(#1b2f6b,#f4f6ef)"/><rect x="107" y="14" width="11" height="34" rx="5" style="fill:var(--yel)"/><path d="M32 10v42M93 10v42" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></svg><h2 id="ht">운동 시작해 볼까요?</h2></div>
 <button class="wide pri" id="ses" style="margin:0 0 10px" disabled>운동 시작</button>
 <div class="two" id="kinds"><button class="sec" id="b-step">유산소</button><button class="sec" id="b-lat">웨이트</button></div>
 <div class="card" id="sed" hidden><div class="num"><label for="f-ses">운동 시간(분)</label><button type="button" data-n="ses,-5" aria-label="5분 줄이기">−</button><input id="f-ses" type="number" inputmode="numeric"><button type="button" data-n="ses,5" aria-label="5분 늘리기">+</button></div><div class="two"><button type="button" id="sx" style="background:var(--soft)">취소</button><button type="button" class="pri" id="sv">수정 저장</button></div></div>
@@ -79,7 +79,7 @@ body::before{content:"";will-change:transform;position:fixed;inset:0;z-index:-1;
 .num{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1.3fr) 60px;gap:6px;align-items:center;padding:4px 0}.num label{font-weight:600}.num button{background:var(--soft);font-size:24px;min-height:48px;padding:0;color:var(--blue)}
 .num input,#f-date{width:100%;min-height:48px;border:0;background:var(--soft);border-radius:12px;text-align:center;font-size:22px;font-weight:700}#f-date{font-size:16px;font-weight:600}
 .sr{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1fr) 60px;gap:8px;align-items:center}.sh{font-size:14px;color:var(--mute);text-align:center;padding-bottom:4px}
-.set{border-radius:14px;padding:5px 6px;margin:0 -6px 2px}.set.on{background:light-dark(#e3ebff,#24336b)}.set .no{font-size:18px;font-weight:700;padding:0;min-height:48px}.set input{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--soft);text-align:center;font-size:21px;font-weight:700;padding:0 4px}.set.on input{background:var(--card)}.set.ok input,.set.ok .no{color:var(--mute)}
+.set{border-radius:14px;padding:5px 6px;margin:0 -6px 2px}.set.on{background:light-dark(#dbe3f7,#2f3b12)}.set .no{font-size:18px;font-weight:700;padding:0;min-height:48px}.set input{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--soft);text-align:center;font-size:21px;font-weight:700;padding:0 4px}.set.on input{background:var(--card)}.set.ok input,.set.ok .no{color:var(--mute)}
 .ck{position:relative;width:52px;height:52px;padding:0;justify-self:center;border-radius:14px;box-shadow:inset 0 0 0 2.5px var(--body);color:transparent;display:grid;place-items:center}.ck[aria-pressed=true]{background:var(--blue);box-shadow:none;color:var(--on)}.ck::after{content:"";position:absolute;inset:-6px -8px}.ck svg{width:26px;height:26px}
 .adj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}.adj button{min-height:54px;font-size:17px;background:var(--card);color:var(--blue);font-weight:700;padding:0}.sb{background:var(--soft);font-weight:700;min-height:54px!important;font-size:16px!important}#c-w .two{grid-template-columns:1fr 1fr}
 .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}.quick button{background:var(--soft);padding:8px 0;font-weight:600}.quick [aria-pressed=true]{background:var(--ink);color:var(--card)}
@@ -577,7 +577,7 @@ function start(d){
 /* 라이트/다크: 누르기 전에는 휴대폰 설정을 따른다 */
 const DM=matchMedia('(prefers-color-scheme:dark)'),RE=document.documentElement;
 const isD=()=>(RE.dataset.mode||RE.dataset.theme||(DM.matches?'dark':'light'))==='dark';
-function paint(){const d=isD();document.querySelector('meta[name=theme-color]').content=d?'#070b18':'#edf2ff';$('ti').setAttribute('d',d?'M12 7.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M19 5l-1.400 1.400M6.400 17.600L5 19':'M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z');$('th').setAttribute('aria-label',d?'라이트 모드로 바꾸기':'다크 모드로 바꾸기')}
+function paint(){const d=isD();document.querySelector('meta[name=theme-color]').content=d?'#0a0b0a':'#ffffff';$('ti').setAttribute('d',d?'M12 7.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M19 5l-1.400 1.400M6.400 17.600L5 19':'M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z');$('th').setAttribute('aria-label',d?'라이트 모드로 바꾸기':'다크 모드로 바꾸기')}
 try{const m=localStorage.getItem('mode');if(m==='dark'||m==='light')RE.dataset.mode=m}catch(x){}
 $('th').onclick=()=>{const m=isD()?'light':'dark';RE.dataset.mode=m;try{localStorage.setItem('mode',m)}catch(x){}paint()};
 DM.addEventListener('change',paint);new MutationObserver(paint).observe(RE,{attributes:true,attributeFilter:['data-theme']});paint();

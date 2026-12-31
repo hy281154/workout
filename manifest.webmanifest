@@ -1,6 +1,6 @@
 {
- "name": "운동 기록장",
- "short_name": "운동 기록장",
+ "name": "오운완",
+ "short_name": "오운완",
  "description": "스텝퍼, 웨이트, 몸무게를 적는 운동 기록장",
  "lang": "ko",
  "start_url": "./",
@@ -8,23 +8,23 @@
  "id": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#070b18",
- "theme_color": "#070b18",
+ "background_color": "#0a0b0a",
+ "theme_color": "#0a0b0a",
  "icons": [
   {
-   "src": "icon-192.png",
+   "src": "lime-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icon-512.png",
+   "src": "lime-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icon-mask.png",
+   "src": "lime-mask.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
