@@ -1,0 +1,33 @@
+{
+ "name": "운동 기록장",
+ "short_name": "운동 기록장",
+ "description": "스텝퍼, 웨이트, 몸무게를 적는 운동 기록장",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#070b18",
+ "theme_color": "#070b18",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
